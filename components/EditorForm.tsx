@@ -83,7 +83,8 @@ export default function EditorForm({
   const event = useWatch({ control: form.control, name: "event" });
 
   const isPastWedding = event?.datetime
-    ? new Date(event.datetime).getTime() < new Date().getTime()
+    ? new Date(event.datetime).getTime() + 24 * 60 * 60 * 1000 <
+      new Date().getTime()
     : false;
   // const isPastWedding = false;
 

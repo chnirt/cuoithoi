@@ -18,7 +18,8 @@ export default function WeddingPageView({
   gallery,
 }: WeddingPageProps) {
   const isPastWedding = event?.datetime
-    ? new Date(event.datetime).getTime() < new Date().getTime()
+    ? new Date(event.datetime).getTime() + 24 * 60 * 60 * 1000 <
+      new Date().getTime()
     : false;
 
   if (isPastWedding) {
